@@ -1,7 +1,7 @@
-# Welcome to the phoenixbot wiki!
+# Phoenixbot Home
 
 ## Software
-* Software Architecture
+* [Software Architecture](https://github.com/SIUE-ARC/phoenixbot/wiki/Software-Architecture)
 ## Electrical/Low level programming
 * Electrical Architecture 
 * Components
