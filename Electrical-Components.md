@@ -1,11 +1,19 @@
 # Electrical Components
 * ExpertPower EXP12180 Rechargeable Battery
    * Used to power the other components
-   * 12V, 18 Ah 
+   * Volts: 12 V, Amp hours: 18 Ah 
    * Output: Circuit Breaker
    * link: https://www.amazon.com/ExpertPower-EXP12180-Rechargeable-Battery-Bolts/dp/B00A82A3RK
    * MSDS: https://images-na.ssl-images-amazon.com/images/I/A1VznEeYk1L.pdf
 
 * Xscorpion CB150A 150-Amp Manual Reset Circuit Breaker
-   * Input: Battery, Output: 
+   * Resets if current draw is over 150 A
+   * Input: Battery, Output: Fuse Box
    * link: https://www.amazon.com/Xscorpion-CB150A-150-Amp-Circuit-Breaker/dp/B00ITN38XG
+* Victor SP
+   * Motor Controller (discontinued)
+   * link: https://www.vexrobotics.com/217-9090.html
+   * Quick Start Guide: https://docs.google.com/viewerng/viewer?url=https://link.vex.com/vexpro/pdf/Victor-SP-Quick-Start-Guide
+* Victor SPX
+   * Motor Controller
+   * link: https://www.vexrobotics.com/217-9191.html
