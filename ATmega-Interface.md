@@ -73,15 +73,32 @@ Serial Sequence: `'m' [id] [speed]` Example: `m l -500`
 * `[id]` `l`/`L` or `r`/`R` signifies which motor
 * `[speed]` speed of motor -500 to 500, 0 being neutral, 500 fastest forward direction, -500 fastest reversed direction
 * Note that `l` and `r` motor actually control 2 motors each that are linked to the same PWM signal. Currently can only control `l` and `r` motors. 
-
-
+* This command actually uses servo.WriteMicroseconds command to write to a motor controller that translates it to the motor
 
 **Firmware code:**
 ```
-firmware
+case 'M':
+case 'm':
+   while(Serial.available() <= 0);
+   motor = Serial.read();
+   speed = (int)Serial.parseInt();
+   if(motor == 'l' || motor == 'L')
+   {
+       servos[0].writeMicroseconds(ZEROPOINT + speed);
+   }
+   else if(motor == 'r' || motor == 'R')
+   {
+       servos[2].writeMicroseconds(ZEROPOINT + speed);
+   }
+   else
+   {
+       Serial.println("Error with motor input");
+   }
+   Serial.read(); //Read out extra \r
+   break;
 ```
 
-**Helpful Links:** []()
+**Helpful Links:** [Motor Controller](https://www.vexrobotics.com/217-9191.html) | [Motor Controller 2](https://www.vexrobotics.com/217-9090.html) | [Motor control through PWM's](https://www.allaboutcircuits.com/textbook/semiconductors/chpt-11/pulse-width-modulation/) | [H-Bridge Wiki](https://en.wikipedia.org/wiki/H_bridge)
 
 
 
