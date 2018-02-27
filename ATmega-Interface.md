@@ -1,9 +1,9 @@
 # ATmega Interface Commands
 This covers the interface between the ATmega and a higher level brain. Here you can find out what commands can be sent and what is expected to be sent. [ATmega firmware](https://github.com/SIUE-ARC/ROS-Phoenixbot-Arduino-Firmware/tree/master) git link. Make sure your on the correct branch. Most of the source code will be in driver.ino
-## Analog Read
+## Analog Read Command
 **Description:** Reads the value from the specified analog pin
 
-`Serial Sequence: ['a'] [id] // Example: a 0`
+Serial Sequence: `['a'] [id]` // Example: `a 0`
 
  * `A` or `a`
  * `[id]` if the specified pin to read from
@@ -18,15 +18,11 @@ This covers the interface between the ATmega and a higher level brain. Here you 
 ```
 
 **Helpful Links:** [Arduino AnalogRead Command](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/) | [Analog Signal Wiki](https://en.wikipedia.org/wiki/Analog_signal)
-## Stepper Motor
-**Description:** 
-`Serial Sequence: ['t']` 
-* 'T' or 't'
 
-## Pulse Width Modulation (PWM)
+## Pulse Width Modulation (PWM) Command
 **Description:** Writes a PWM wave to a specified pin.
 
-**Serial Sequence:** `['p'][id][value]   Example:  p 11 140`
+**Serial Sequence:** `[p][id][value]`   Example:  `p 11 140`
 
 * `P` or `p` works this identifies the command being sent in the firmware 
 * `[id]` is an integer that is used when selecting the PWM  (This really is an index to an array of PWM's set up in the firmware that link to pins on the ATmega) Currently 0-11 are your choices
@@ -45,9 +41,53 @@ case 'p':
 ```
 **Helpful Links:** [Arduino analogWrite Command](https://www.arduino.cc/reference/en/language/functions/analog-io/analogwrite/) | [Sparkfun Article on PWM](https://learn.sparkfun.com/tutorials/pulse-width-modulation) | [PWM Wiki](https://en.wikipedia.org/wiki/Pulse-width_modulation) | 
 
+## Solenoid Command
+**Description:** Actuates a Solenoid(Push/Pull)
+
+Serial Sequence: `[s] [id] [state]` Example: `s 5 0`
+
+* `S` or `s` determines solenoid command
+* `[id]` an integer that selects the solenoid
+* `[state]` a 0 or 1 that determines the state of the solenoid
+
+**Firmware code:**
+```
+case 'S':
+case 's':
+   while(Serial.available() <=0);
+   pickSolenoid = Serial.parseInt();
+   solenoidState  = Serial.parseInt();
+   digitalWrite(solenoid[pickSolenoid],solenoidState);
+   Serial.read();
+   break;
+```
+
+**Helpful Links:** [Solenoid Wiki](https://en.wikipedia.org/wiki/Solenoid) | [Solenoid Arduino Example](http://www.instructables.com/id/Controlling-solenoids-with-arduino/)
+
+## Motor Command
+**Description:** Sets the motor speed
+
+Serial Sequence: `'m' [id] [speed]` Example: `code`
+
+* Notes on sequence
+* additional note on sequence
+
+
+**Firmware code:**
+```
+firmware
+```
+
+**Helpful Links:** []()
+
+
+
+
+
 ## Format
 **Description:** Description Example
-`Serial Sequence: Example: `
+
+Serial Sequence: `code` Example: `code`
 
 * Notes on sequence
 * additional note on sequence
