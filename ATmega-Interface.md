@@ -3,7 +3,7 @@ This covers the interface between the ATmega and a higher level brain. Here you 
 ## Analog Read Command
 **Description:** Reads the value from the specified analog pin
 
-Serial Sequence: `['a'] [id]` // Example: `a 0`
+Serial Sequence: `'a' [id]` // Example: `a 0`
 
  * `A` or `a`
  * `[id]` if the specified pin to read from
@@ -22,7 +22,7 @@ Serial Sequence: `['a'] [id]` // Example: `a 0`
 ## Pulse Width Modulation (PWM) Command
 **Description:** Writes a PWM wave to a specified pin.
 
-**Serial Sequence:** `[p][id][value]`   Example:  `p 11 140`
+**Serial Sequence:** `'p' [id] [value]`   Example:  `p 11 140`
 
 * `P` or `p` works this identifies the command being sent in the firmware 
 * `[id]` is an integer that is used when selecting the PWM  (This really is an index to an array of PWM's set up in the firmware that link to pins on the ATmega) Currently 0-11 are your choices
@@ -44,7 +44,7 @@ case 'p':
 ## Solenoid Command
 **Description:** Actuates a Solenoid(Push/Pull)
 
-Serial Sequence: `[s] [id] [state]` Example: `s 5 0`
+Serial Sequence: `'s' [id] [state]` Example: `s 5 0`
 
 * `S` or `s` determines solenoid command
 * `[id]` an integer that selects the solenoid
@@ -67,10 +67,13 @@ case 's':
 ## Motor Command
 **Description:** Sets the motor speed
 
-Serial Sequence: `'m' [id] [speed]` Example: `code`
+Serial Sequence: `'m' [id] [speed]` Example: `m l -500`
 
-* Notes on sequence
-* additional note on sequence
+* `M` or `m` signifies the motor command
+* `[id]` `l`/`L` or `r`/`R` signifies which motor
+* `[speed]` speed of motor -500 to 500, 0 being neutral, 500 fastest forward direction, -500 fastest reversed direction
+* Note that `l` and `r` motor actually control 2 motors each that are linked to the same PWM signal. Currently can only control `l` and `r` motors. 
+
 
 
 **Firmware code:**
