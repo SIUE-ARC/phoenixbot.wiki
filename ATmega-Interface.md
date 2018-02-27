@@ -1,22 +1,64 @@
 # ATmega Interface Commands
-This covers the interface between the ATmega and a higher level controller. Here you can find out what commands can be sent and what is expected to be sent. [ATmega firmware](https://github.com/SIUE-ARC/ROS-Phoenixbot-Arduino-Firmware/tree/master) git link. Make sure your on the correct branch. Most of the source code will be in driver.ino
+This covers the interface between the ATmega and a higher level brain. Here you can find out what commands can be sent and what is expected to be sent. [ATmega firmware](https://github.com/SIUE-ARC/ROS-Phoenixbot-Arduino-Firmware/tree/master) git link. Make sure your on the correct branch. Most of the source code will be in driver.ino
 ## Analog Read
-**Description: **
+**Description:** Reads the value from the specified analog pin
+
 `Serial Sequence: ['a'] [id] // Example: a 0`
- 
+
+ * `A` or `a`
+ * `[id]` if the specified pin to read from
+
+```
+ case 'A':
+ case 'a':
+   int pinNum;
+   pinNum = (int)Serial.parseInt();
+   Serial.read();//read \r
+   Serial.println(analogRead(analog[pinNum]));
+```
+
+**Helpful Links:** [Arduino AnalogRead Command](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/) | [Analog Signal Wiki](https://en.wikipedia.org/wiki/Analog_signal)
 ## Stepper Motor
-**Description: **
-Serial Sequence: ['t'] 
+**Description:** 
+`Serial Sequence: ['t']` 
 * 'T' or 't'
 
 ## Pulse Width Modulation (PWM)
-**Description: ** 
+**Description:** Writes a PWM wave to a specified pin.
 
-`Serial Sequence: ['p'][id][value]   Example:  p 11 140`
-* 'P' or 'p' works this identifies the command being sent in the firmware 
-* [id] is an integer that is used when selecting the PWM  (This really is an index to an array of PWM's set up in the firmware that link to pins on the ATmega) Currently 0-11 our your choices
-* [value] is an integer that is the duty cycle of your PWM range is 0-255, 0 being always off and 255 always on
+**Serial Sequence:** `['p'][id][value]   Example:  p 11 140`
+
+* `P` or `p` works this identifies the command being sent in the firmware 
+* `[id]` is an integer that is used when selecting the PWM  (This really is an index to an array of PWM's set up in the firmware that link to pins on the ATmega) Currently 0-11 are your choices
+* `[value]` is an integer that is the duty cycle of your PWM range is 0-255, 0 being always off and 255 always on
+
+**Firmware Code:**
+```
+// Pulse Width Modulation (PWM)
+case 'P':
+case 'p':
+  id = (int)Serial.parseInt(); // read in int
+  value = (int)Serial.parseInt();
+  analogWrite(pwm[id],value); // Write the value to the pin
+  Serial.read(); // read out extra \r
+  break;
+```
+**Helpful Links:** [Arduino analogWrite Command](https://www.arduino.cc/reference/en/language/functions/analog-io/analogwrite/) | [Sparkfun Article on PWM](https://learn.sparkfun.com/tutorials/pulse-width-modulation) | [PWM Wiki](https://en.wikipedia.org/wiki/Pulse-width_modulation) | 
+
+## Format
+**Description:** Description Example
+`Serial Sequence: Example: `
+
+* Notes on sequence
+* additional note on sequence
 
 
-## Encoders
+**Firmware code:**
+```
+firmware
+```
+
+**Helpful Links:** []()
+
+
 
