@@ -1,5 +1,6 @@
 # ATmega Interface Commands
-This covers the interface between the ATmega and a higher level brain. Here you can find out what commands can be sent and what is expected to be sent. [ATmega firmware](https://github.com/SIUE-ARC/ROS-Phoenixbot-Arduino-Firmware/tree/master) git link. Make sure your on the correct branch. Most of the source code will be in driver.ino
+This covers the interface between the ATmega and a higher level brain. The protocol used between the two is UART, you can find more info on UART online. Here you can find out what commands can be sent and what is expected to be sent. [ATmega firmware](https://github.com/SIUE-ARC/ROS-Phoenixbot-Arduino-Firmware/tree/master) git link. Make sure your on the correct branch. Most of the source code will be in driver.ino
+
 ## Analog Read Command
 **Description:** Reads the value from the specified analog pin
 
@@ -18,6 +19,29 @@ Serial Sequence: `'a' [id]` // Example: `a 0`
 ```
 
 **Helpful Links:** [Arduino AnalogRead Command](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/) | [Analog Signal Wiki](https://en.wikipedia.org/wiki/Analog_signal)
+
+## Digital Read Command
+**Description:** Reads the value of the specified pin
+
+Serial Sequence: `'d' [id]` Example: `d 5`
+
+*  `'D'` or `'d'` specifies the Digital Command
+*  `[id]` is the specified pin to read from
+*  Digital is either HIGH or LOW (0 or 1)
+
+
+**Firmware code:**
+```
+case 'D':
+case 'd':
+   int pinNumber;
+   pinNumber = (int)Serial.parseInt();
+   Serial.read();//read \r
+   Serial.println(digitalRead(digital[pinNumber]));
+   break;
+```
+
+**Helpful Links:** [Arduino Digital Write](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/)
 
 ## Pulse Width Modulation (PWM) Command
 **Description:** Writes a PWM wave to a specified pin.
