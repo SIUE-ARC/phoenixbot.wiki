@@ -104,7 +104,7 @@ case 'm':
 
 
 
-## Format
+## Template
 **Description:** Description Example
 
 Serial Sequence: `code` Example: `code`
