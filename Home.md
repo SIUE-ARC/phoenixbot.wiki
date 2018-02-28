@@ -5,7 +5,7 @@
 ## Electrical/Low level programming
 * [Electrical Architecture](https://github.com/SIUE-ARC/phoenixbot/wiki/Electrical-Architecture) 
 * [Components](https://github.com/SIUE-ARC/phoenixbot/wiki/Electrical-Components)
- 
+* [ATmega Software Interface](https://github.com/SIUE-ARC/phoenixbot/wiki/ATmega-Interface)
 
 ## Mechanical
 * [Mechanical Architecture](https://github.com/SIUE-ARC/phoenixbot/wiki/Mechanical-Architecture)
