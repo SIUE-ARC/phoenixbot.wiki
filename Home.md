@@ -1,7 +1,10 @@
 # Phoenixbot Home
+## The robot stack
+* Communication
+* Localization
+* Navigation
+* [Behavior Coordination](https://github.com/SIUE-ARC/phoenixbot/wiki/Software-Architecture)
 
-## Software
-* [Software Architecture](https://github.com/SIUE-ARC/phoenixbot/wiki/Software-Architecture)
 ## Electrical/Low level programming
 * [Electrical Architecture](https://github.com/SIUE-ARC/phoenixbot/wiki/Electrical-Architecture) 
 * [Components](https://github.com/SIUE-ARC/phoenixbot/wiki/Electrical-Components)
