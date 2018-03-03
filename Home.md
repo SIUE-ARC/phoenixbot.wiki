@@ -1,6 +1,8 @@
 # Phoenixbot Home
 ## The robot stack
-* Communication
+* Hardware
+* Driver
+* Controllers
 * Localization
 * Navigation
 * [Behavior Coordination](https://github.com/SIUE-ARC/phoenixbot/wiki/Software-Architecture)
