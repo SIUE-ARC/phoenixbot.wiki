@@ -1,1 +1,1 @@
-THIS IS A FOOTER.
+THIS IS DOCUMENTATION: https://opensource.com/article/17/1/tips-using-wiki-documentation
