@@ -21,3 +21,7 @@
 * E4T OEM Miniature Optical Encoder Kit
    * Optical Encoder
    * link: https://www.andymark.com/products/e4t-oem-miniature-optical-encoder-kit
+
+* Air Eagle 38-2000-DC (???)
+   * Radio-activated relay (for emergency stop)
+   * link: https://www.bwieagle.com/PIBs/38-2000-DC.pdf
