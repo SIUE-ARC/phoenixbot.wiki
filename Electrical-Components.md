@@ -17,3 +17,7 @@
 * Victor SPX
    * Motor Controller
    * link: https://www.vexrobotics.com/217-9191.html
+
+* E4T OEM Miniature Optical Encoder Kit
+   * Optical Encoder
+   * link: https://www.andymark.com/products/e4t-oem-miniature-optical-encoder-kit
